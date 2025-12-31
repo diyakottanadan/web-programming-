@@ -1,0 +1,30 @@
+<html>
+<body>
+h2 {
+  color: #004d66;
+}
+
+h3 {
+  color: #006600;
+}
+
+p {
+  font-size: 16px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+ul li {
+  color: #444444;
+  font-size: 15px;
+}
+
+a {
+  color: #0055aa;
+}
+
+a:hover {
+  color: #ff6600;
+}
+</body>
+</html>

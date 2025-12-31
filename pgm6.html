@@ -1,0 +1,76 @@
+
+<html>
+<head>
+    <title>String and Math Functions in JavaScript</title>
+</head>
+
+<body style="font-family: Arial;">
+
+    <h2 align="center">String and Math Functions</h2>
+
+    <table border="1" width="100%" cellspacing="0" cellpadding="10">
+        <tr>
+            <!-- Math Functions -->
+            <td width="50%" bgcolor="#e6f2ff" valign="top">
+                <h3 align="center">Math Functions</h3>
+
+                Enter numbers (comma separated): <br>
+                <input type="text" id="nums" placeholder="Ex: 2,5,-4,9"><br><br>
+
+                <button onclick="doMath()">Show Math Functions</button>
+
+                <p id="mathOut"></p>
+            </td>
+
+            <!-- String Functions -->
+            <td width="50%" bgcolor="#fff8d6" valign="top">
+                <h3 align="center">String Functions</h3>
+
+                First string: <br>
+                <input type="text" id="s1" placeholder="Hello"><br><br>
+
+                Second string: <br>
+                <input type="text" id="s2" placeholder="World"><br><br>
+
+                <button onclick="doString()">Show String Functions</button>
+
+                <p id="strOut"></p>
+            </td>
+        </tr>
+    </table>
+
+    <script>
+        // ------------------ MATH FUNCTIONS -------------------
+        function doMath() {
+            
+               let numbers = document.getElementById("nums").value.split(",").map(Number);
+            let output = "";
+            output += "Rounded numbers: " + numbers.map(n => Math.round(n)) + "<br>";
+            output += "Floored numbers: " + numbers.map(n => Math.floor(n)) + "<br>";
+            output += "Ceiling numbers: " + numbers.map(n => Math.ceil(n)) + "<br>";
+            output += "Absolute values: " + numbers.map(n => Math.abs(n)) + "<br>";
+            output += "Squares: " + numbers.map(n => Math.pow(n, 2)) + "<br>";
+            output += "Random number (0–1): " + Math.random().toFixed(2) + "<br>";
+
+            document.getElementById("mathOut").innerHTML = output;
+        }
+
+        // ------------------ STRING FUNCTIONS -------------------
+        function doString() {
+            
+            let a = document.getElementById("s1").value;
+            let b = document.getElementById("s2").value;
+            let output = "";
+            output += "Length of first string: " + a.length + "<br>";
+            output += "Length of second string: " + b.length + "<br>";
+            output += "Uppercase first string: " + a.toUpperCase() + "<br>";
+            output += "Lowercase second string: " + b.toLowerCase() + "<br>";
+            output += "Slice of first string (0–2): " + a.slice(0, 2) + "<br>";
+            output += "Concatenation of strings: " + a + b + "<br>";
+
+            document.getElementById("strOut").innerHTML = output;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<html>
+<head>
+<style>
+#image-container {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background-color: #ccc;
+  text-align: center;
+  overflow: hidden;
+}
+
+#image-container img {
+  width: 100%;
+  height: auto;
+}
+
+#image-text {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  color: white;
+  font-weight: bold;
+  z-index: 2;
+}
+
+#hidden-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+<center>
+<div id="image-container">
+  <img id="main-image" src="confused.jpg" alt="Image 1">
+  <p id="image-text">I am confused !!</p>
+
+  <div id="hidden-content">
+    <img src="shocked.jpg" alt="Image 2">
+  </div>
+</div>
+</center>
+
+<script>
+const container = document.getElementById("image-container");
+const hidden = document.getElementById("hidden-content");
+const text = document.getElementById("image-text");
+
+container.addEventListener("mouseover", () => {
+  hidden.style.display = "block";
+  text.textContent = "I am shocked !!";
+});
+
+container.addEventListener("mouseout", () => {
+  hidden.style.display = "none";
+  text.textContent = "I am confused !!";
+});
+</script>
+
+</body>
+</html>

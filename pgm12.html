@@ -1,0 +1,178 @@
+<html>
+<head>
+    <title>Online Exam</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+        .container {
+            background: #fff;
+            width: 500px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+        h2 {
+            text-align: center;
+        }
+        .question {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        button {
+            background: #6a5acd;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #5948c6;
+        }
+
+        /* Popup Background */
+        #popupOverlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        /* Popup Box */
+        #popupBox {
+            background: #fff;
+            width: 350px;
+            padding: 20px;
+            border-radius: 10px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+            text-align: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -60%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+
+        #closeBtn {
+            margin-top: 15px;
+            padding: 8px 15px;
+            background: #6a5acd;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #closeBtn:hover {
+            background: #5948c6;
+        }
+
+        #successMsg {
+            color: green;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Online Exam</h2>
+
+    <form id="examForm">
+
+        <p class="question">1. HTML stands for?</p>
+        <input type="radio" name="q1" value="a"> Hyper Text Markup Language <br>
+        <input type="radio" name="q1" value="b"> High Text Machine Language <br>
+        <input type="radio" name="q1" value="c"> Hyperlinks Text Mark Language <br>
+
+        <p class="question">2. CSS is used for?</p>
+        <input type="radio" name="q2" value="a"> Adding Logic <br>
+        <input type="radio" name="q2" value="b"> Styling Web Pages <br>
+        <input type="radio" name="q2" value="c"> Database Storage <br>
+
+        <p class="question">3. Which tag is used for JavaScript?</p>
+        <input type="radio" name="q3" value="a"> &lt;js&gt; <br>
+        <input type="radio" name="q3" value="b"> &lt;script&gt; <br>
+        <input type="radio" name="q3" value="c"> &lt;javascript&gt; <br>
+
+        <p class="question">4. Which one is NOT a programming language?</p>
+        <input type="radio" name="q4" value="a"> Python <br>
+        <input type="radio" name="q4" value="b"> Java <br>
+        <input type="radio" name="q4" value="c"> HTML <br>
+
+        <p class="question">5. Which symbol is used for id selector in CSS?</p>
+        <input type="radio" name="q5" value="a"> . (dot) <br>
+        <input type="radio" name="q5" value="b"> # (hash) <br>
+        <input type="radio" name="q5" value="c"> % (percent) <br>
+
+        <button type="button" onclick="checkResult()">Submit Exam</button>
+    </form>
+</div>
+
+<!-- Popup Overlay -->
+<div id="popupOverlay">
+    <div id="popupBox">
+        <h3>Answers</h3>
+
+        <!-- Success Message -->
+        <p id="successMsg">Submission done successfully!</p>
+
+        <p id="resultText"></p>
+
+        <button id="closeBtn" onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<script>
+function checkResult() {
+    var score = 0;
+
+    var ans1 = document.querySelector('input[name="q1"]:checked');
+    var ans2 = document.querySelector('input[name="q2"]:checked');
+    var ans3 = document.querySelector('input[name="q3"]:checked');
+    var ans4 = document.querySelector('input[name="q4"]:checked');
+    var ans5 = document.querySelector('input[name="q5"]:checked');
+
+    if(ans1 && ans1.value == "a") score++;
+    if(ans2 && ans2.value == "b") score++;
+    if(ans3 && ans3.value == "b") score++;
+    if(ans4 && ans4.value == "c") score++;
+    if(ans5 && ans5.value == "b") score++;
+
+    let text =
+        "Your Score: <b>" + score + "/5</b><br><br>" +
+        "<b>Correct Answers:</b><br>" +
+        "1) Hyper Text Markup Language<br>" +
+        "2) Styling Web Pages<br>" +
+        "3) &lt;script&gt;<br>" +
+        "4) HTML<br>" +
+        "5) # (hash)<br>";
+
+    document.getElementById("resultText").innerHTML = text;
+    document.getElementById("popupOverlay").style.display = "block";
+}
+
+function closePopup() {
+    document.getElementById("popupOverlay").style.display = "none";
+}
+</script>
+
+</body>
+</html>

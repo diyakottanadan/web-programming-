@@ -1,0 +1,82 @@
+<html>
+<body bgcolor="pink">
+<center>
+<h2>STUDENT DETAILS</h2>
+<form action="" method="POST" onsubmit="return fun()">
+
+Name:<input type="text" id="name"  name="Name" ><br>
+Address:<textarea name="address"></textarea><br>
+Age:<input type="text" name="age"><br>
+phone:<input type="text"  id="phone" name="phonenumber"><br>
+Password:<input type="password" id="pswd"  name="password"><br>
+email:<input type="text" id="email"  name="email"><br>
+Gender:<input type="radio" id="gender1" name="gender" value="male" >male
+       <input type="radio"  id="gender2" name="gender" value="female">female<br>
+DOB:<input type="date" name="DOB"><br>
+Course:<select  id="course" name="course">
+<option value="BCA">BCA</option>
+<option value="BBA">BBA</option>
+<option value="MBA">MBA</option>
+<option value="MCA">MCA</option>
+</select><br>
+hobbies:<input type="checkbox" name="Hobbies" value="swimming">swimming
+        <input type="checkbox" name="Hobbies" value="dancing">dancing
+        <input type="checkbox" name="Hobbies" value="singing">singing
+        <input type="checkbox" name="Hobbies" value="washing">washing<br>
+
+
+<input type="submit" name="submit">	
+</form>
+
+</center>
+<script>
+function fun(){
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let pswd=document.getElementById("pswd").value;
+let email=document.getElementById("email").value;
+let g1=document.getElementById("gender1").value;
+let g2=document.getElementById("gender2").value;
+if(!name||!phone||!pswd||!email||(!g1||!g2)){
+alert("all fields are required");
+return false;
+}
+const ep=/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+if(!ep.test(email)){
+alert("please enter a valid email address");
+return false;
+}
+const pp=/^[0-9]{10}$/;
+if(!pp.test(phone)){
+alert("number should be 10digits");
+return false;
+}
+if(pswd.length<6){
+alert("password should be 6characters");
+return false;
+}
+else{
+alert("registration successfull");
+return true;
+}
+}
+</script>
+<?php
+$conn=mysqli_connect("localhost","root","","mca");
+if(!$conn){
+die("connection failed:".mysqli_connect_error());
+}else{
+echo "connected";
+}
+$sql="create table student(name varchar(30) primary key,phone bigint(10),email varchar(30),password varchar(30))";
+if(mysqli_query($conn,$sql)){
+echo "table created successfully";
+}else{
+echo "creation failed:".mysqli_error($conn);
+}
+mysqli_close($conn)
+
+?>
+</body>
+</html>
+
